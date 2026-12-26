@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Unified Multi-Layer Subspace Modeling for Cross-Domain OOD Detection</title>
+  <meta name="description" content="PRISM is a post-hoc out-of-distribution detection method that fuses shallow-to-deep features of a frozen classifier into one representation and scores samples by projected Mahalanobis distance and residual energy. No retraining, no OOD data, one configuration across natural, medical and industrial benchmarks. ECCV 2026.">
+  <meta name="keywords" content="out-of-distribution detection, OOD detection, post-hoc, Mahalanobis distance, PCA, multi-layer features, OpenOOD, OpenMIBOOD, ICONIC-444, ECCV 2026">
+  <meta name="author" content="Gerhard Krumpl, Henning Avenhaus, Horst Possegger">
+  <meta name="theme-color" content="#2563eb">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Institute of Visual Computing, Graz University of Technology">
+  <meta property="og:title" content="Unified Multi-Layer Subspace Modeling for Cross-Domain OOD Detection">
+  <meta property="og:description" content="Post-hoc OOD detection that models one fused multi-layer representation instead of aggregating per-layer scores. ECCV 2026.">
+  <meta property="og:url" content="https://gkrumpl.github.io/prism/">
+  <meta property="og:image" content="https://gkrumpl.github.io/prism/static/images/teaser.jpg">
+  <meta property="og:image:width" content="900">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="Samples from natural, medical and industrial images around an ID vs. OOD motif">
+  <meta name="twitter:card" content="summary">
+
+  <meta name="citation_title" content="Unified Multi-Layer Subspace Modeling for Cross-Domain OOD Detection">
+  <meta name="citation_author" content="Krumpl, Gerhard">
+  <meta name="citation_author" content="Avenhaus, Henning">
+  <meta name="citation_author" content="Possegger, Horst">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_conference_title" content="European Conference on Computer Vision (ECCV)">
+  <meta name="citation_doi" content="10.1007/978-3-032-36984-0_5">
+  <meta name="citation_arxiv_id" content="2609.06785">
+  <meta name="citation_pdf_url" content="https://gkrumpl.github.io/prism/static/pdfs/gkrumpl_prism_eccv2026.pdf">
+
+  <link rel="icon" type="image/png" href="static/images/favicon.png">
+  <link rel="apple-touch-icon" href="static/images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/style.css">
+  <script defer src="static/js/data.js"></script>
+  <script defer src="static/js/main.js"></script>
+</head>
+<body>
+
+<main>
+
+  <!-- ===================== Title ===================== -->
+  <section class="hero">
+    <div class="container">
+      <h1>Unified Multi-Layer Subspace Modeling for Cross-Domain OOD Detection</h1>
+
+      <div class="authors">
+        <span><a href="https://gkrumpl.github.io/" target="_blank" rel="noopener">Gerhard Krumpl</a><sup>1,2</sup>,</span>
+        <span>Henning Avenhaus<sup>2</sup>,</span>
+        <span><a href="https://snototter.github.io" target="_blank" rel="noopener">Horst Possegger</a><sup>1</sup></span>
+      </div>
+      <div class="affils">
+        <span><sup>1</sup>Institute of Visual Computing, Graz University of Technology</span>
+        <span><sup>2</sup>KESTRELEYE GmbH</span>
+      </div>
+      <div class="venue"><a href="https://eccv.ecva.net/virtual/2026/poster/3729" target="_blank" rel="noopener">ECCV 2026</a></div>
+
+      <div class="links">
+        <a class="btn" href="static/pdfs/gkrumpl_prism_eccv2026.pdf" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 0h5.3L14 4.7V14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2zm5 1.5V4a1 1 0 0 0 1 1h2.5L9 1.5zM5 8.25a.75.75 0 0 0 0 1.5h6a.75.75 0 0 0 0-1.5H5zm0 3a.75.75 0 0 0 0 1.5h4a.75.75 0 0 0 0-1.5H5z"/></svg>
+          <span>Paper</span>
+        </a>
+        <a class="btn" href="https://github.com/gkrumpl/prism" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+          <span>Code</span>
+        </a>
+        <a class="btn" href="static/pdfs/gkrumpl_prism_eccv2026_poster.pdf" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M2 3a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V3zm2 9h8L9.5 7.5 7.6 10 6.3 8.6 4 12zm2-5.5A1.25 1.25 0 1 0 6 4a1.25 1.25 0 0 0 0 2.5z"/></svg>
+          <span>Poster</span>
+        </a>
+        <a class="btn" href="https://arxiv.org/abs/2609.06785" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2H3.5A1.5 1.5 0 0 0 2 3.5v9A1.5 1.5 0 0 0 3.5 14h9a1.5 1.5 0 0 0 1.5-1.5V10h-1.5v2.5h-9v-9H6V2zm3 0v1.5h2.44L6.97 7.97l1.06 1.06L12.5 4.56V7H14V2H9z"/></svg>
+          <span>arXiv</span>
+        </a>
+        <a class="btn" href="#video">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 2A2.5 2.5 0 0 0 0 4.5v7A2.5 2.5 0 0 0 2.5 14h11a2.5 2.5 0 0 0 2.5-2.5v-7A2.5 2.5 0 0 0 13.5 2h-11zm4 3.3 4.3 2.7-4.3 2.7V5.3z"/></svg>
+          <span>Video</span>
+        </a>
+        <a class="btn" href="https://link.springer.com/10.1007/978-3-032-36984-0_5" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2H3.5A1.5 1.5 0 0 0 2 3.5v9A1.5 1.5 0 0 0 3.5 14h9a1.5 1.5 0 0 0 1.5-1.5V10h-1.5v2.5h-9v-9H6V2zm3 0v1.5h2.44L6.97 7.97l1.06 1.06L12.5 4.56V7H14V2H9z"/></svg>
+          <span>Springer</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Video ===================== -->
+  <section class="teaser" id="video">
+    <div class="container narrow">
+      <div class="video">
+        <button type="button" class="video-facade" id="video-facade" data-yt="VIEJMwV5Uqs" aria-label="Play the PRISM video">
+          <img src="https://i.ytimg.com/vi/VIEJMwV5Uqs/hqdefault.jpg" alt="">
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 3.2v9.6L13 8 5 3.2z"/></svg></span>
+        </button>
+      </div>
+      <p class="note center"><a href="https://youtu.be/VIEJMwV5Uqs" target="_blank" rel="noopener">Watch on YouTube</a></p>
+    </div>
+  </section>
+
+  <!-- ===================== Abstract ===================== -->
+  <section class="band alt" id="abstract">
+    <div class="container narrow">
+      <h2>Abstract</h2>
+      <p class="abstract">
+      Out-of-Distribution (OOD) detection remains a fundamental challenge for neural networks, whose predictions can be overconfident on inputs that deviate from the training distribution. 
+      Most post-hoc OOD detection methods derive scores from a single representation level (e.g., logits or penultimate features) or combine multiple layers via depth selection or OOD-calibrated weighting.
+      However, because OOD shifts are diverse, the most informative representation level can vary strongly across OOD types and domains, making fixed-layer choices and OOD-calibrated aggregation brittle.
+      In this paper, we propose PRISM (Projected Representation with Intermediate-layer Subspace Modeling), a model-agnostic post-hoc OOD detection method that models a unified multi-layer feature representation rather than aggregating independently scored layers. 
+      PRISM fuses intermediate and deep features into a single hierarchical embedding, estimates an in-distribution (ID) principal subspace, and then combines two complementary signals: (i) a class-conditional Mahalanobis distance in the projected subspace and (ii) the residual energy orthogonal to the learned manifold.
+      This simple design avoids OOD-tuned layer weighting while capturing both in-subspace semantic deviations and off-subspace anomalies. 
+      Across diverse benchmarks spanning natural images, medical imaging, and industrial visual inspection, PRISM achieves consistent state-of-the-art cross-domain OOD detection performance with a single default configuration across all evaluated domains and architectures. 
+      We further show that PRISM incurs minimal inference overhead, making it practical for real-world deployment.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================== Motivation ===================== -->
+  <section class="band" id="motivation">
+    <div class="container narrow">
+      <h2>Motivation and Contributions</h2>
+
+      <ul class="mlist">
+        <li>Deep neural networks behave unpredictably on inputs that differ from their training distribution. They cannot abstain, so they still assign such inputs a class, typically with high confidence.</li>
+        <li>Post-hoc OOD detectors derive a score from a frozen, already-trained classifier: no retraining, no architecture change, no extra labels.</li>
+        <li>Most of them use a single representation level, typically logits or penultimate features, and methods that are strong on natural-image benchmarks often degrade markedly on medical and industrial data.</li>
+        <li><strong>Challenges</strong>
+          <ul>
+            <li>The most informative depth changes across datasets and OOD shifts, so no single layer is consistently best.</li>
+            <li>Using multiple layers means combining layer-wise scores: uniform aggregation can be suboptimal, while learned weights require held-out OOD data.</li>
+            <li>Learned aggregation weights vary substantially with both the ID domain and the OOD set used for calibration.</li>
+          </ul>
+        </li>
+      </ul>
+
+      <figure class="plain">
+        <div class="grid g3">
+          <div>
+            <img class="zoomable" src="static/images/hist_shallow.svg" width="426" height="296"
+                 alt="Histogram of OOD scores for ID and OOD samples using MDS++ on the first ResNet-18 block. AUROC 87.22%.">
+            <span class="panel-label">(a) MDS++, shallow</span>
+          </div>
+          <div>
+            <img class="zoomable" src="static/images/hist_deep.svg" width="426" height="296"
+                 alt="Histogram of OOD scores for ID and OOD samples using MDS++ on the penultimate layer. The two distributions overlap strongly. AUROC 68.96%.">
+            <span class="panel-label">(b) MDS++, deep</span>
+          </div>
+          <div>
+            <img class="zoomable" src="static/images/hist_prism.svg" width="426" height="296"
+                 alt="Histogram of OOD scores for ID and OOD samples using PRISM. AUROC 88.37%.">
+            <span class="panel-label">(c) PRISM</span>
+          </div>
+        </div>
+        <figcaption>
+          <b>Same model, same detector, different depth.</b> OOD score distributions for PhaKIR (ID) and Cholec80 (near-OOD) with a ResNet-18.
+          (a) MDS++ on the first block, (b) MDS++ on the penultimate layer, (c) PRISM, which integrates shallow-to-deep features.
+          Here the shallow representation is substantially more informative than the final one, but this preference does not hold universally.
+        </figcaption>
+      </figure>
+
+      <figure class="plain">
+        <div class="grid g3">
+          <div>
+            <img class="zoomable" src="static/images/calib_midog.svg" width="505" height="382" loading="lazy"
+                 alt="For MIDOG: stacked bars of learned layer weights per calibration dataset and the resulting mean FPR95.">
+            <span class="panel-label">(a) MIDOG (OpenMIBOOD)</span>
+          </div>
+          <div>
+            <img class="zoomable" src="static/images/calib_phakir.svg" width="505" height="382" loading="lazy"
+                 alt="For PhaKIR: stacked bars of learned layer weights per calibration dataset and the resulting mean FPR95.">
+            <span class="panel-label">(b) PhaKIR (OpenMIBOOD)</span>
+          </div>
+          <div>
+            <img class="zoomable" src="static/images/calib_imagenet.svg" width="505" height="382" loading="lazy"
+                 alt="For ImageNet-1k: stacked bars of learned layer weights per calibration dataset and the resulting mean FPR95.">
+            <span class="panel-label">(c) ImageNet-1k (OpenOOD)</span>
+          </div>
+        </div>
+        <figcaption>
+          <b>Sensitivity of layer aggregation to OOD validation data.</b> Linear aggregation weights over ResNet blocks 1&ndash;4 are fitted using one OOD dataset
+          as validation (x-axis) and evaluated across all OOD test sets. Top: normalized layer weights learned for each calibration dataset.
+          Bottom: corresponding mean FPR95 over all OOD datasets.
+        </figcaption>
+      </figure>
+
+      <p class="question">
+        <strong>Question:</strong> Can we exploit shallow-to-deep representations jointly without selecting layers,
+        aggregating layer-wise scores, or using any OOD data for calibration?
+      </p>
+
+      <h3 class="subtitle left">Key Contributions</h3>
+      <div class="contribution">We show that layer-wise aggregation and OOD-based calibration are highly sensitive to the chosen validation OOD set, leading to unstable cross-domain behavior.</div>
+      <div class="contribution">We introduce a unified multi-layer subspace modeling principle that eliminates layer selection, score aggregation, and OOD-dependent calibration, while retaining the robustness benefits of statistical feature modeling.</div>
+      <div class="contribution">We evaluate PRISM across natural, medical, and industrial benchmarks under a shared configuration, achieving the best overall mean AUROC and the best average rank across datasets without OOD-based calibration.</div>
+    </div>
+  </section>
+
+  <!-- ===================== Approach ===================== -->
+  <section class="band alt" id="approach">
+    <div class="container narrow">
+      <h2>Approach</h2>
+
+      <p>
+        PRISM (<b>P</b>rojected <b>R</b>epresentation with <b>I</b>ntermediate-layer <b>S</b>ubspace <b>M</b>odeling) follows a fuse-then-model principle:
+        instead of computing and aggregating layer-wise OOD scores, it first integrates representations across network depth
+        into one feature space and then applies statistical modeling once.
+      </p>
+      <ul class="mlist">
+        <li><strong>Fuse representations first.</strong> Globally pool and &#8467;<sub>2</sub>-normalize features from shallow-to-deep layers, then concatenate them into one representation <i>z</i>(<i>x</i>)&nbsp;&isin;&nbsp;&#8477;<sup><i>D</i></sup>.</li>
+        <li><strong>Fit one ID subspace offline, once.</strong> Using ID training data only, fit PCA and class-conditional statistics before deployment.</li>
+        <li><strong>Score at inference.</strong> The projected Mahalanobis distance measures deviation within the ID subspace, while the residual energy measures deviation outside it; their product gives the final OOD score.</li>
+      </ul>
+
+      <figure class="fig mt">
+        <div class="scroll-x">
+          <img class="min-640 zoomable" src="static/images/overview.png" width="1818" height="749"
+               alt="PRISM overview. Top row: the default inference path of the classifier from input image through feature extraction, classification layers and logits to the predicted class. Bottom row: the PRISM path. Intermediate features are globally pooled, L2-normalized per layer and concatenated into a fused feature z. It is projected onto the ID subspace (u) and its orthogonal residual (r); the class-conditional Mahalanobis distance in u and the residual energy are multiplied into the PRISM score, which decides ID or OOD. PCA and class-conditional Gaussians are fitted offline on ID-only data.">
+        </div>
+        <figcaption>
+          <b>PRISM overview.</b> Offline, ID-only fitting: no OOD samples, no layer selection, no OOD-calibrated layer weights.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===================== Results ===================== -->
+  <section class="band" id="results">
+    <div class="container">
+      <h2>Results</h2>
+      <p class="center narrow-text">
+        We compare PRISM with 22 post-hoc OOD detection methods on OpenOOD (natural images), OpenMIBOOD (medical imaging) and ICONIC-444 (industrial inspection).
+        The views below are interactive and show the numbers reported in the paper and its supplementary material.
+      </p>
+
+      <h3 class="subtitle">Per-Benchmark Comparison</h3>
+      <div class="card" id="explorer">
+        <div class="controls">
+          <div class="control"><span class="control-label">ID dataset</span><div class="chips" id="ex-task"></div></div>
+          <div class="control"><span class="control-label">Backbone</span><div class="chips" id="ex-backbone"></div></div>
+          <div class="control"><span class="control-label">OOD test set</span><div class="chips" id="ex-ood"></div></div>
+          <div class="control"><span class="control-label">Metric</span><div class="chips" id="ex-metric"></div></div>
+        </div>
+        <p class="summary" id="ex-summary" aria-live="polite"></p>
+        <div class="xaxis" aria-hidden="true">
+          <span></span><span></span>
+          <span class="ticks"><span style="left:0">0</span><span style="left:25%">25</span><span style="left:50%">50</span><span style="left:75%">75</span><span style="left:100%">100%</span></span>
+          <span></span>
+        </div>
+        <div class="xchart" id="ex-chart"></div>
+        <div class="legend-row">
+          <span class="legend"><span class="k-ours"><i></i>PRISM</span><span class="k-base"><i></i>Other methods</span></span>
+        </div>
+        <p class="note" id="ex-note"></p>
+        <noscript><p class="note">The interactive charts need JavaScript. All numbers are in the paper and its supplementary material.</p></noscript>
+      </div>
+
+      <h3 class="subtitle">Cross-Domain Consistency</h3>
+      <div class="card">
+        <div class="card-head split">
+          <p>AUROC (%) per ID task with the benchmark-defined backbone (Table 1 of the paper). Click a column to sort.</p>
+          <div class="head-controls">
+            <span class="control-label">Show</span><div class="chips" id="mx-mode"></div>
+          </div>
+        </div>
+        <div class="scroll-x">
+          <table class="hm" id="matrix"></table>
+        </div>
+        <div class="legend-row">
+          <span class="hm-legend" id="mx-legend"></span>
+        </div>
+        <p class="note">
+          Darker is better. &ldquo;Average&rdquo; is the mean of the three benchmark means.
+          * MDSEns calibrates its layer weights on OOD data; interpret with caution.
+        </p>
+      </div>
+
+      <div class="grid g2 align-start mt">
+        <div class="card">
+          <div class="card-head">
+            <h4>AUROC on one domain against another</h4>
+            <p>Each dot is a method. Top right means strong on both.</p>
+          </div>
+          <div class="controls">
+            <div class="control"><span class="control-label">Presets</span><div class="chips" id="sc-presets"></div></div>
+            <div class="control selects">
+              <label><span class="control-label">x</span><select id="sc-x"></select></label>
+              <label><span class="control-label">y</span><select id="sc-y"></select></label>
+            </div>
+          </div>
+          <div class="scatter" id="scatter"></div>
+          <div class="legend-row">
+            <span class="legend"><span class="k-ours dot"><i></i>PRISM</span><span class="k-base dot"><i></i>Other methods</span><span class="k-diag"><i></i>equal on both</span></span>
+          </div>
+          <p class="summary" id="sc-summary" aria-live="polite"></p>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h4>PRISM against a selected method</h4>
+            <p>AUROC (%) per ID task, with the difference on the right.</p>
+          </div>
+          <div class="controls">
+            <div class="control selects">
+              <label><span class="control-label">Compare with</span><select id="duel-method"></select></label>
+            </div>
+          </div>
+          <div class="duel" id="duel"></div>
+          <div class="legend-row">
+            <span class="legend"><span class="k-ours dot"><i></i>PRISM</span><span class="k-other dot"><i></i><span id="duel-name"></span></span></span>
+          </div>
+          <p class="summary" id="duel-summary" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <h3 class="subtitle">Computational Efficiency</h3>
+      <figure class="plain narrow-fig">
+        <img class="zoomable" src="static/images/runtime_overhead.svg" width="439" height="209" loading="lazy"
+             alt="Line chart of PRISM's relative runtime overhead against batch size, compared to MSP and MDS++. The overhead falls below one percent from batch size 16.">
+        <figcaption>
+          <b>Relative runtime overhead</b> of PRISM on ImageNet-1k with ResNet-50, as a percentage of the total inference time, compared with MSP and an equally optimized MDS++.
+          PRISM adds only lightweight operations on pooled features and incurs less than 1% overhead for batch sizes &ge;&nbsp;16.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===================== BibTeX ===================== -->
+  <section class="band" id="BibTeX">
+    <div class="container narrow">
+      <div class="bibtex-header">
+        <h2>BibTeX</h2>
+        <button class="copy-btn" id="copy-bibtex" type="button" title="Copy BibTeX to clipboard">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4V2.5A1.5 1.5 0 0 1 5.5 1h7A1.5 1.5 0 0 1 14 2.5v9a1.5 1.5 0 0 1-1.5 1.5H11v1.5A1.5 1.5 0 0 1 9.5 16h-6A1.5 1.5 0 0 1 2 14.5v-9A1.5 1.5 0 0 1 3.5 4H4zm1.5 0h4A1.5 1.5 0 0 1 11 5.5v6h1.5v-9h-7V4z"/></svg>
+          <span class="copy-text">Copy</span>
+        </button>
+      </div>
+<pre id="bibtex-code"><code>@inproceedings{krumpl2026prism,
+  title     = {Unified Multi-Layer Subspace Modeling for Cross-Domain OOD Detection},
+  author    = {Krumpl, Gerhard and Avenhaus, Henning and Possegger, Horst},
+  booktitle = {Proceedings of the European Conference on Computer Vision (ECCV)},
+  year      = {2026}
+}</code></pre>
+
+      <h3 class="subtitle left">Acknowledgements</h3>
+      <p class="ack">
+      We gratefully acknowledge support from KESTRELEYE GmbH, which provided the core infrastructure and resources throughout the project.
+      HP was partially funded by the AI Ecosystems programme of the Austrian Federal Ministry of Innovation, Mobility and Infrastructure (BMIMI), managed by the Austrian Research Promotion Agency (FFG), under project DOMINO (923575).
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container narrow">
+    <p>
+      Layout inspired by the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank" rel="noopener">Academic Project Page Template</a>
+      and the <a href="https://nerfies.github.io" target="_blank" rel="noopener">Nerfies</a> project page.
+    </p>
+  </div>
+</footer>
+
+<dialog id="lightbox" aria-label="Enlarged figure"><img src="" alt=""></dialog>
+
+</body>
+</html>

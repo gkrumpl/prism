@@ -2,7 +2,9 @@
 <h1>PRISM: Unified Multi-Layer Subspace Modeling for Cross-Domain OOD Detection</h1>
 
 <!-- Badges -->
-[![Paper](https://img.shields.io/badge/Paper-arXiv-orange)](ARXIV_URL)
+[![Project Page](https://img.shields.io/badge/Project-Page-blue)](https://gkrumpl.github.io/prism/)
+[![Paper](https://img.shields.io/badge/Paper-arXiv-orange)](https://arxiv.org/abs/2609.06785)
+[![Video](https://img.shields.io/badge/Video-YouTube-red)](https://youtu.be/VIEJMwV5Uqs)
 
 </div>
 
@@ -11,6 +13,10 @@
 ***PRISM*** is a **post-hoc out-of-distribution (OOD) detection** method that needs no retraining,
 no OOD data, and no changes to the classifier.
 It reads the intermediate stages of a frozen network, splits their combined representation into a principal subspace and its complement, and scores a sample by how unusual it looks in *both*.
+
+<p align="center">
+  <img src="docs/static/images/overview.png" alt="PRISM method overview" width="850"/>
+</p>
 
 ---
 
@@ -73,12 +79,6 @@ pred, conf = postprocessor.postprocess(net, batch)
 Any backbone works as long as the hooked modules emit `(B, C, H, W)` tensors — pass their names via
 `layers`. Backbones with a different layout (channels-last, or `(B, T, D)` token sequences) need the
 pooling reduction in `FeatureExtractor._make_hook` adjusted accordingly.
-
----
-
-## ✅ TODO
-
-- [ ] Large-scale benchmark: ImageNet-1K, OpenMIBOOD, ICONIC-444
 
 ---
 
